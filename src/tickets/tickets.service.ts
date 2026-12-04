@@ -13,11 +13,11 @@ export class TicketsService {
   }
 
   findAll() {
-    return `This action returns all tickets`;
+    return this.db.speedingTicket.findMany();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} ticket`;
+    return this.db.speedingTicket.findUniqueOrThrow({where:{id}});
   }
 
   update(id: number, updateTicketDto: UpdateTicketDto) {
@@ -28,6 +28,8 @@ export class TicketsService {
   }
 
   remove(id: number) {
-    return `This action removes a #${id} ticket`;
+    return this.db.speedingTicket.delete({
+      where:{id}
+    })
   }
 }
